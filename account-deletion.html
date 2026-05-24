@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evently &#8211; Eliminazione Account</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f9f9f9;
+      color: #222;
+      line-height: 1.7;
+    }
+    header {
+      background: #0f0f0f;
+      color: #fff;
+      padding: 32px 24px 24px;
+      text-align: center;
+    }
+    header h1 { font-size: 2rem; margin-bottom: 6px; }
+    header p { color: #aaa; font-size: 0.95rem; }
+    .lang-switch {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 24px auto 0;
+    }
+    .lang-btn {
+      padding: 8px 28px;
+      border-radius: 24px;
+      border: 2px solid #fff;
+      background: transparent;
+      color: #fff;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .lang-btn.active { background: #fff; color: #0f0f0f; }
+    .container { max-width: 780px; margin: 40px auto; padding: 0 24px 60px; }
+    .content { display: none; }
+    .content.active { display: block; }
+    h2 {
+      font-size: 1.2rem;
+      color: #0f0f0f;
+      margin-top: 36px;
+      margin-bottom: 10px;
+      border-left: 4px solid #a855f7;
+      padding-left: 12px;
+    }
+    p { margin-bottom: 12px; color: #444; }
+    ul { margin: 8px 0 12px 24px; color: #444; }
+    li { margin-bottom: 6px; }
+    .steps { counter-reset: step-counter; list-style: none; margin: 16px 0; padding: 0; }
+    .steps li {
+      counter-increment: step-counter;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .steps li::before {
+      content: counter(step-counter);
+      background: #a855f7;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .warning-box {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      color: #856404;
+      font-size: 0.95rem;
+    }
+    .warning-box strong { color: #6d4c00; }
+    .data-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.95rem; }
+    .data-table th { background: #0f0f0f; color: #fff; padding: 10px 14px; text-align: left; font-weight: 700; }
+    .data-table td { padding: 10px 14px; border-bottom: 1px solid #e8e8e8; color: #444; }
+    .data-table tr:nth-child(even) td { background: #f4f4f4; }
+    .contact-box {
+      background: #fff;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-top: 20px;
+    }
+    .contact-box a { color: #a855f7; font-weight: 600; text-decoration: none; }
+    .contact-box a:hover { text-decoration: underline; }
+    .back-link {
+      display: inline-block;
+      margin-top: 32px;
+      color: #a855f7;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 24px; color: #999; font-size: 0.85rem; border-top: 1px solid #e0e0e0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>&#128465;&#65039; Eliminazione Account</h1>
+    <p>Evently &#8211; Gestione dei dati utente</p>
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('it', this)">&#127470;&#127481; Italiano</button>
+      <button class="lang-btn" onclick="setLang('en', this)">&#127468;&#127463; English</button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- ITALIANO -->
+    <div class="content active" id="lang-it">
+
+      <h2>Come eliminare il tuo account</h2>
+      <p>Puoi eliminare il tuo account Evently direttamente dall&#39;app in qualsiasi momento.</p>
+
+      <ol class="steps">
+        <li>Apri l&#39;app Evently e vai alla scheda <strong>Profilo</strong> (icona in basso).</li>
+        <li>Tocca l&#39;icona <strong>Impostazioni</strong> in alto a destra del profilo.</li>
+        <li>Vai in <strong>Account</strong> e tocca <strong>&#34;Elimina account&#34;</strong>.</li>
+        <li>Leggi il riepilogo dei dati che verranno eliminati.</li>
+        <li>Tocca <strong>&#34;Elimina&#34;</strong> per confermare. L&#39;operazione &#232; irreversibile.</li>
+      </ol>
+
+      <div class="warning-box">
+        <strong>&#9888;&#65039; Attenzione:</strong> L&#39;eliminazione &#232; permanente e non pu&#242; essere annullata. Tutti i tuoi dati verranno rimossi immediatamente.
+      </div>
+
+      <h2>Cosa viene eliminato</h2>
+
+      <table class="data-table">
+        <tr><th>Categoria</th><th>Dati eliminati</th></tr>
+        <tr><td><strong>Profilo</strong></td><td>Username, email, foto profilo, bio, statistiche</td></tr>
+        <tr><td><strong>Annunci</strong></td><td>Tutti gli eventi pubblicati e le relative foto</td></tr>
+        <tr><td><strong>Social</strong></td><td>Follower, seguiti, partecipazioni, eventi salvati</td></tr>
+        <tr><td><strong>Notifiche</strong></td><td>Tutte le notifiche ricevute e inviate</td></tr>
+        <tr><td><strong>Acquisti</strong></td><td>I crediti annunci non utilizzati vengono persi</td></tr>
+      </table>
+
+      <h2>Abbonamento attivo</h2>
+      <p>Se hai un abbonamento Pro attivo, eliminando l&#39;account <strong>non</strong> disdici automaticamente l&#39;abbonamento sullo store. Disdici manualmente dalle impostazioni di Apple App Store o Google Play prima di eliminare l&#39;account.</p>
+
+      <h2>Richiesta via email</h2>
+      <p>Se non riesci ad accedere all&#39;app, contattaci. Elaboriamo le richieste entro <strong>30 giorni</strong>.</p>
+
+      <div class="contact-box">
+        <p>&#128231; <a href="mailto:giacomo.bei95@gmail.com">giacomo.bei95@gmail.com</a></p>
+        <p style="margin-top:10px;margin-bottom:0;font-size:0.9rem;color:#666;">Oggetto: <em>&#34;Richiesta eliminazione account Evently &#8211; [tuo username]&#34;</em></p>
+      </div>
+
+      <a href="index.html" class="back-link">&#8592; Torna alla Privacy Policy</a>
+    </div>
+
+    <!-- ENGLISH -->
+    <div class="content" id="lang-en">
+
+      <h2>How to delete your account</h2>
+      <p>You can delete your Evently account directly from the app at any time.</p>
+
+      <ol class="steps">
+        <li>Open the Evently app and go to the <strong>Profile</strong> tab (bottom icon).</li>
+        <li>Tap the <strong>Settings</strong> icon at the top right of your profile.</li>
+        <li>Go to <strong>Account</strong> and tap <strong>&#34;Delete account&#34;</strong>.</li>
+        <li>Review the summary of data that will be deleted.</li>
+        <li>Tap <strong>&#34;Delete&#34;</strong> to confirm. This action is irreversible.</li>
+      </ol>
+
+      <div class="warning-box">
+        <strong>&#9888;&#65039; Warning:</strong> Deletion is permanent and cannot be undone. All your data will be immediately removed.
+      </div>
+
+      <h2>What gets deleted</h2>
+
+      <table class="data-table">
+        <tr><th>Category</th><th>Deleted data</th></tr>
+        <tr><td><strong>Profile</strong></td><td>Username, email, profile photo, bio, statistics</td></tr>
+        <tr><td><strong>Events</strong></td><td>All published events and their photos</td></tr>
+        <tr><td><strong>Social</strong></td><td>Followers, following, participations, saved events</td></tr>
+        <tr><td><strong>Notifications</strong></td><td>All received and sent notifications</td></tr>
+        <tr><td><strong>Purchases</strong></td><td>Unused ad credits are forfeited</td></tr>
+      </table>
+
+      <h2>Active subscription</h2>
+      <p>If you have an active Pro subscription, deleting your account does <strong>not</strong> automatically cancel the store subscription. Cancel manually from Apple App Store or Google Play settings before deleting your account.</p>
+
+      <h2>Request via email</h2>
+      <p>If you cannot access the app, contact us. We process requests within <strong>30 days</strong>.</p>
+
+      <div class="contact-box">
+        <p>&#128231; <a href="mailto:giacomo.bei95@gmail.com">giacomo.bei95@gmail.com</a></p>
+        <p style="margin-top:10px;margin-bottom:0;font-size:0.9rem;color:#666;">Subject: <em>&#34;Evently account deletion request &#8211; [your username]&#34;</em></p>
+      </div>
+
+      <a href="index.html" class="back-link">&#8592; Back to Privacy Policy</a>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2025 Evently. All rights reserved. &nbsp;|&nbsp; <a href="mailto:giacomo.bei95@gmail.com" style="color:#a855f7;">giacomo.bei95@gmail.com</a>
+  </footer>
+
+  <script>
+    function setLang(lang, btn) {
+      document.querySelectorAll('.content').forEach(function(el) { el.classList.remove('active'); });
+      document.querySelectorAll('.lang-btn').forEach(function(el) { el.classList.remove('active'); });
+      document.getElementById('lang-' + lang).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
